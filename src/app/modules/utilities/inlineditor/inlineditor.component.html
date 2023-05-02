@@ -1,0 +1,7 @@
+<div class="" style="position: relative">
+  <span [ngClass]="'labelClass'" *ngIf="!isEditing" (click)="edit()">{{inputModel != null ? inputModel : defaultText }}
+    <i class="fa fa-pencil"></i></span>
+  <input type="text" [ngClass]="{hide: !isEditing}" #eText name="name" (blur)="checkBlur()" (keyup.enter)="checkBlur()"
+    class="inline-editor" [(ngModel)]="inputModel" placeholder="{{placeholderText}}">
+    <span class="editor-hint" *ngIf="isEditing">Press Enter to Save!</span>
+</div>

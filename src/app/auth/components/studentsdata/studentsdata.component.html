@@ -1,0 +1,35 @@
+<main class="static">
+    <section class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-8 col-xs-10">
+          <div class="auth-card mt-3" style="max-width: 100%">
+            <h4 class="auth-title"><i class="fa fa-table"></i><br>Students Data <span title="Reload data" class="text-muted" style="cursor: pointer;" (click)="getStudentsData()"><i class="fa fa-refresh"></i></span> </h4>
+            <table class="table table-striped">
+              <thead>
+                <tr class="bg-secondary">
+                  <th>S/N</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let d of students; let i=index">
+                  <td>{{i+1}}</td>
+                  <td>{{d.name}}</td>
+                  <td>{{d.email}}</td>
+                  <td>{{d.phone}}</td>
+                </tr>
+              </tbody>
+            </table>
+  
+            <div class="text-center p-3 border-secondary" *ngIf="is_operation_in_progress"><span class="text-muted">...loading data</span><i class="fa fa-spinner"></i></div>
+  
+            <p class="text-muted text-center" *ngIf="students.length == 0 && !is_operation_in_progress">No student data is available at the moment</p>
+            <div class="text-right p-2 mt-2" *ngIf="students.length !== 0"><button class="btn btn-info btn-sm" (click)="exportToExcel()"><i class="fa fa-file-excel"></i>.xlsx </button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  

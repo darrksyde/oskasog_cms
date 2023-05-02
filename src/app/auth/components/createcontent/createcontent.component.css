@@ -1,0 +1,280 @@
+.display-video,
+.add-section-box {
+  border: 1px dashed #cccccc;
+  border-radius: 5px;
+}
+
+.display-video {
+  min-height: 300px;
+}
+
+.video-display {
+  min-height: 300px;
+  background-size: cover;
+}
+
+.add-section-box {
+  cursor: pointer;
+}
+
+.section-title {
+  text-align: left;
+  font-size: 1em;
+}
+
+.topic-title {
+  font-size: 0.8em;
+  text-align: left;
+}
+
+.step-box {
+  background: #ffffff;
+  width: 45em;
+  padding: 20px;
+}
+
+.course-btn {
+  overflow: hidden;
+  font-size: 12px;
+}
+
+.action-buttons-alt {
+  display: none
+}
+
+
+@media only screen and (max-width: 600px) {
+  .step-box {
+    width: auto;
+  }
+
+  .action-buttons {
+    display: none;
+  }
+
+  .action-buttons-alt {
+    display: block
+  }
+
+  .course-btn {
+    min-width: 2em;
+    max-width: 3em;
+    overflow: hidden;
+    margin-left: 5px;
+    font-size: 0.6em
+  }
+
+  .cs-btn {
+    display: none;
+  }
+}
+
+@media only screen and (max-width: 700px) {
+  .step-box {
+    width: auto;
+  }
+}
+
+.section-wrapper {
+  border: 1px solid rgb(0, 0, 0, 0.2);
+  /*box-sizing: border-box;*/
+  padding: 20px;
+  border: 1px solid #cccccc;
+}
+
+.subsection-wrapper {
+  background: #ffffff;
+  margin: 5px;
+  /*box-shadow: 0px 4px 4px 0px rgb(0, 0, 0, 0.25);*/
+  border: 1px solid rgb(0, 0, 0, 0.2);
+  margin-bottom: 10px;
+  padding: 15px;
+}
+
+.btn-primary-blue {
+  background-color: #3190d9;
+  color: #ffffff;
+}
+
+
+.overlay {
+  position: fixed;
+  /* Sit on top of the page content */
+  /*display: none;*/
+  /* Hidden by default */
+  width: 100%;
+  /* Full width (cover the whole page) */
+  height: 100%;
+  /* Full height (cover the whole page) */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+
+  /* Black background with opacity */
+  z-index: 10;
+  /* Specify a stack order in case you're using a different order for other elements
+  cursor: pointer;
+  /* Add a pointer on hover */
+}
+
+.overlay-inner {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 80%;
+  height: 70%;
+  /*transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);*/
+  border: 1px dashed #cccccc;
+  border-radius: 5px;
+  z-index: 20;
+  background: #ffffff;
+}
+
+.inner-box {
+  position: relative;
+  width: 95%;
+  height: 100%;
+}
+
+.remove-topic {
+  cursor: pointer;
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 5px;
+  padding-right: 15px;
+}
+
+.remove-topic:hover {
+  color: #000;
+}
+
+.plan-box {
+  text-align: center;
+  padding: 10px;
+  background: #ffffff;
+  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.25)
+
+}
+
+/*------Checkbox place--------*/
+
+ /* Customize the label (the container) */
+ .check-container {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 50px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+
+}
+
+/* Hide the browser's default checkbox */
+.check-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 40%;
+  height: 25px;
+  width: 25px;
+  background-color: #eee;
+  border: 1px solid #6d6d6d;
+}
+
+/* On mouse-over, add a grey background color */
+.check-container:hover input ~ .checkmark {
+  background-color: #ccc;
+}
+
+/* When the checkbox is checked, add a blue background */
+.check-container input:checked ~ .checkmark {
+  background-color: #2196F3;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.check-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.check-container .checkmark:after {
+  left: 9px;
+  top: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+
+/*This is meant to handle the quiz styling*/
+.question-box {
+  padding: 5px;
+  background: #dfdfe0;
+  border: 1px solid #b6b6b8
+}
+
+ul.quiz-items {
+  list-style: none;
+  margin-left: -10px;
+}
+
+ul.quiz-items li {
+  list-style: none;
+}
+
+.transcript {
+  padding: 10px;
+  background-color: #b6b6b8;
+  border: 1px solid #6d6d6d;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.resource-file {
+  display: inline-block;
+  padding: 3px;
+  border-radius: 5px;
+  background: #2196F3;
+  color: #ffffff;
+  margin-top: 3px;
+  margin-left: 5px;
+}
+
+.resource-file a {
+  color: #ffffff;
+}
+
+.resource-file .delete {
+  border-left: 2px inset #ffffff;
+  margin-left: 10px;
+  padding-left: 5px;
+  padding-right: 5px;
+  text-align: center;
+  font-weight: bold;
+}

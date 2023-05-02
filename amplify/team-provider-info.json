@@ -1,0 +1,23 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-corporatelandd-dev-115235-authRole",
+      "UnauthRoleArn": "arn:aws:iam::009388207732:role/amplify-corporatelandd-dev-115235-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::009388207732:role/amplify-corporatelandd-dev-115235-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-corporatelandd-dev-115235-deployment",
+      "UnauthRoleName": "amplify-corporatelandd-dev-115235-unauthRole",
+      "StackName": "amplify-corporatelandd-dev-115235",
+      "StackId": "arn:aws:cloudformation:us-east-1:009388207732:stack/amplify-corporatelandd-dev-115235/6f2a6b80-ed36-11eb-b2de-12f58cde642f",
+      "AmplifyAppId": "d32gzkpt8r7wt"
+    },
+    "categories": {
+      "storage": {
+        "corporatelandd69c50609": {
+          "bucketName": "gbstorage02503-dev",
+          "region": "us-east-1"
+        }
+      }
+    }
+  }
+}

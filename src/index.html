@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Traindemy Corporate Learning and Development</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+
+  <style>
+    .progress-spinner {
+    border: 2px solid #ffffff; /* White */
+    border-top: 2px solid #cfcfcf; /* Light Grey */
+    border-radius: 50%;
+    margin: auto;
+    width: 25px;
+    height: 25px;
+    animation: spin 2s linear infinite;
+  }
+
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+</style>
+
+<!-- https://github.com/aws/aws-amplify/issues/678 fix: -->
+<!--<script>
+  if (global === undefined) {
+    var global = window;
+  }
+</script>-->
+<!-- https://github.com/aws/aws-amplify/issues/678 fix end-->
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

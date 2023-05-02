@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1927px" height="529px" viewBox="0 0 1927 529" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 56.2 (81672) - https://sketch.com -->
+    <title>lines-1</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" opacity="0.403808594">
+        <g id="lines-1">
+            <g id="Group-4" transform="translate(0.000000, 89.000000)">
+                <g id="Group-3">
+                    <rect id="Rectangle" fill-opacity="0.03" fill="#000000" fill-rule="nonzero" transform="translate(115.162992, 115.152450) rotate(-15.140000) translate(-115.162992, -115.152450) " x="21.5705422" y="21.5599999" width="187.1849" height="187.1849"></rect>
+                    <path d="M16.1308,107.531989 L137.0334,104.371489" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.98"></path>
+                    <path d="M7.35,75.0694895 L126.4249,160.319689" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.98"></path>
+                    <path d="M49.7791,35.8939895 L194.3438,49.5061895" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.98"></path>
+                    <path d="M187.1114,22.7717895 L90.062,26.2997895" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.98"></path>
+                    <path d="M39.6655,194.536389 L119.707,191.738489" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.98"></path>
+                    <path d="M43.0955,207.212689 L76.2391,222.647689" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.98"></path>
+                </g>
+                <g id="Group-2" transform="translate(114.479809, 54.613109)" fill="#000000" fill-opacity="0.08" fill-rule="nonzero">
+                    <rect id="Rectangle" transform="translate(107.802450, 107.802450) rotate(9.380000) translate(-107.802450, -107.802450) " x="14.21" y="14.21" width="187.1849" height="187.1849"></rect>
+                </g>
+            </g>
+            <rect id="Rectangle" fill-opacity="0.08" fill="#000000" fill-rule="nonzero" x="1563.025" y="0" width="207" height="206"></rect>
+            <g id="Group-3" transform="translate(1546.024997, 172.000000) rotate(15.000000) translate(-1546.024997, -172.000000) translate(1448.024997, 74.000000)">
+                <rect id="Rectangle" fill-opacity="0.03" fill="#000000" fill-rule="nonzero" transform="translate(97.888544, 97.879582) rotate(-15.140000) translate(-97.888544, -97.879582) " x="18.334961" y="18.3259999" width="159.107165" height="159.107165"></rect>
+                <path d="M13.71118,91.402191 L180.927155,99.6623292" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+                <path d="M6.2475,63.809066 L138.403549,165.61555" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+                <path d="M42.312235,30.509891 L165.19223,42.080261" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+                <path d="M159.04469,19.356021 L76.5527,22.354821" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+                <path d="M33.715675,165.355931 L127.702621,168.482855" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+                <path d="M36.631175,176.130786 L64.803235,189.250536" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+            </g>
+            <g id="Group-3-Copy" transform="translate(1847.000000, 449.000000) rotate(15.000000) translate(-1847.000000, -449.000000) translate(1749.000000, 351.000000)">
+                <rect id="Rectangle" fill-opacity="0.03" fill="#000000" fill-rule="nonzero" transform="translate(97.888544, 97.879582) rotate(-15.140000) translate(-97.888544, -97.879582) " x="18.334961" y="18.3259999" width="159.107165" height="159.107165"></rect>
+                <path d="M13.71118,91.402191 L180.927155,99.6623292" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+                <path d="M6.2475,63.809066 L138.403549,165.61555" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+                <path d="M42.312235,30.509891 L165.19223,42.080261" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+                <path d="M159.04469,19.356021 L76.5527,22.354821" id="Path" stroke-opacity="0.148929196" stroke="#000000" stroke-width="0.833"></path>
+            </g>
+        </g>
+    </g>
+</svg>

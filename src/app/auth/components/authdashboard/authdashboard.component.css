@@ -1,0 +1,55 @@
+/* The side navigation menu */
+.sidebar {
+    margin: 0;
+    padding: 0;
+    width: 250px;
+    /*background: url('../../assets/img/backgrounds/td-sprite-image.png') #0267c1;*/
+    background-color: #0a033c;
+    position: fixed;
+    height: 100%;
+    overflow: auto;
+  }
+  
+  /* Sidebar links */
+  .sidebar a {
+    display: block;
+    color: #ffffff;
+    padding: 10px 20px 20px 20px;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  
+  .sidebar a:nth-child(1) {
+    margin-top: 30px;
+  }
+  
+  /* Active/current link */
+  .sidebar a.active {
+    color: white;
+  }
+  
+  /* Links on mouse-over */
+  .sidebar a:hover:not(.active),
+  .sidebar a.active {
+    color: #FFAB0D;
+    background-color: white;
+    border-left: 5px solid #FFAB0D;
+  }
+  
+  @media only screen and (max-width: 600px) {
+    .sidebar {
+      height: 400px;
+      width: 100%;
+      z-index: 9999;
+      display: none;
+    }
+  
+    .sidebar a {
+      display: block;
+    }
+  }
+  
+  .show {
+    display: block
+  }
+  

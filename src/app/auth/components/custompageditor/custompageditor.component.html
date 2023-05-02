@@ -1,0 +1,219 @@
+<main class="static">
+    <section class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12 col-xs-12">
+          <div class="card mt-2 mb-2">
+            <main class="landing">
+              <div class="alert alert-info" *ngIf="pending_update.page ||
+                pending_update.profile">You have pending
+                changes, click Save button to effect changes</div>
+              <div class="personalize-page-header d-flex">
+                <div class="flex-item mr-auto">
+                  <h4 *ngIf="tp.logo.url == null">{{tp.domain}} <span class="small">Logo Here</span></h4>
+                  <img src="{{tp.logo.url}}" class="page-logo" *ngIf="tp.logo.url != null" alt="{{tp.domain}}">
+                  <button class="btn btn-info btn-group-sm ml-2" style="width: 4em" data-step="1" id="step1"
+                    data-intro="Click on this ICON to upload your page Logo"
+                    (click)="showUpload('page_logo','Upload your Custom Logo')"><i class="fa fa-camera"></i></button>
+                </div>
+  
+                <div class="justify-content-end">
+                  <a class="btn btn-primary preview-button" href="http://{{tp.domain}}.traindemy.com"
+                    target="_blank">Preview Page</a>
+                  <button id="step6" class="btn primary-blue" [disabled]="!pending_update.page && !pending_update.profile"
+                    (click)="update()"><i class="fa fa-spinner" *ngIf="isOperationInProgress"></i> Save Changes</button>
+                </div>
+  
+              </div>
+              <section id="hero" class="hero" [ngStyle]="{'background-image':'url(' + tp.bg_image.url + ')'}">
+                <!-- <div class="owl-carousel owl-theme hero-slider">
+                    <img src="{{tp.bg_image.url}}">
+                </div> -->
+                <div class="d-flex">
+                  <span class="u-style small" id="step2" (click)="showUpload('bg_image','Change Background Display Image')">Change Background Image <i class="fa fa-camera"></i></span>
+                </div>
+                <div class="container">
+                  <div class="row justify-content-center">
+                    <div class="col-lg-9 text-center">
+                      <!-- <app-inlineditor id="step3" [name]="'eTitle'" class="caption" [inputModel]="tp.title"
+                        (messageEvent)="checkChanges($event)" (inputData)="getTitle($event)">
+                      </app-inlineditor> -->
+                      <app-inlineditor [name]="'eSubTitle'" class="caption" [inputModel]="tp.subtitle"
+                        (messageEvent)="checkChanges($event)" (inputData)="getSubtitle($event)">
+                      </app-inlineditor>
+  
+                      <div class="col-12 text-center" id="view-more-btn">
+                        <a class="btn btn-primary">Get Started Now</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+              <section class="courses-preview" id="step4">
+                <div class="container">
+                  <div class="row">
+                    <div class="col-12">
+                      <div class="row">
+                        <div class="col-md-8 text-center mb-3">
+                          <h2>Available Classes</h2>
+                          <div class="row">
+                            <div class="col-lg-6 col-sm-6 col-md-6 col-xs-12"
+                              *ngFor="let course of courses; let i = index">
+                              <div class="card custom-course-card">
+                                <img class="card-img-top"
+                                  src="{{course.data.thumbnail != null ? course.data.thumbnail : '../../assets/img/samples/course-bg.jpg'}}"
+                                  alt="Coure_Thumbnail">
+                                <div class="card-body text-center">
+                                  <div style="height: 50px; overflow: hidden;">
+                                    <a class="course-title">{{course.data.title}}</a>
+                                  </div>
+                                  <br>
+                                  <span class="small text-success" *ngIf="course.data.ispublished">Status:
+                                    Published</span>
+                                  <span class="small text-danger" *ngIf="!course.data.ispublished">Status:
+                                    Unpublished</span>
+                                  <button class="btn btn-success btn-sm" *ngIf="!course.data.ispublished"
+                                    (click)="publishCourse(course)">Publish</button>
+  
+                                  <div>
+                                    <a class="btn btn-outline-primary btn-sm mr-2" (click)="showCoursePreview(i)"><i
+                                        class="fa fa-play"></i> Preview</a>
+                                    <a class="btn btn-warning btn-sm"
+                                      [routerLink]="['/trainer/createcourse/', course.id]">Edit <i
+                                        class="fa fa-edit"></i></a>
+                                    <a class="btn btn-danger btn-sm ml-2 mr-2" (click)="deleteCourse(i)">Delete <i
+                                        class="fa fa-times"></i></a>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+  
+                          <div class="row" *ngIf="courses.length == 0">
+                            <div class="col-md-12">
+                              <div class="no-video-box">
+                                <h4>You have not added any course yet, click below
+                                  to add course</h4>
+                                <a class="u-style" routerLink="/trainer/createcourse">Add Course
+                                  Here
+                                  <i class="fa fa-book"></i></a>
+                              </div>
+                            </div>
+                          </div>
+                          <!-- <a class="btn btn-primary">More Classes</a> -->
+                        </div>
+  
+                        <div class="col-md-4">
+                          <div class="profile-card" id="tProfile">
+                            <div class="card-face face-1">
+                              <div class="card-face__avatar">
+                                <img
+                                  src="{{trainer.displayPhoto.url != null ? trainer.displayPhoto.url : '../../assets/img/no-user-image.png'}}" />
+                              </div>
+                              <span class="small u-style" (click)="showUpload('profile_image','Change
+                                Profile Diplay Picture')">Change Profile
+                                Picture
+                                <i class="fa fa-camera"></i></span>
+                              <app-inlineditor [name]="'eTitle'" class="card-face__name" [inputModel]="trainer.name"
+                                (inputData)="getDisplayName($event)" [defaultText]="'Your Name'">
+                              </app-inlineditor>
+                              <!-- <span class="card-face__title">Trainer</span> -->
+                              <app-inlineditor [name]="'director'" class="card-face__title"
+                                [inputModel]="trainer.position" (inputData)="getDisplayPosition($event)"
+                                [defaultText]="'Your Position'">
+                              </app-inlineditor>
+                              <span class="card-about-description">{{trainer.about}}</span>
+  
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </div>
+                </div>
+              </section>
+  
+              <section class="how-works">
+                <div class="container">
+                  <div class="row justify-content-center">
+                    <div class="col-md-8" id="step6" style="float: none; margin:auto">
+                      <h5 class="text-center">Intro Video</h5>
+                      <div class="custom-video-box" *ngIf="tp.intro_video.url != null">
+                        <plyr plyrTitle="Video 1" [plyrSources]="videoSources"></plyr>
+                      </div>
+  
+                      <div class="mt-4 p-3" style="text-align: right" *ngIf="tp.intro_video.url != null">
+                        <button class="btn btn-danger rounded-button" (click)="removeIntroVideo()"><i
+                            class="fa fa-trash"></i> Delete</button>
+                        <button class="btn btn-outline-primary rounded-button ml-3" (click)="showUpload('intro_general','Upload Intro
+                          Video')"><i class="fa fa-upload"></i>
+                          Upload</button>
+                      </div>
+  
+                      <div class="no-video-box" *ngIf="tp.intro_video.url == null">
+                        <h3 class="text-center text-muted mt-2">You have not
+                          uploaded any
+                          intro
+                          video, yet!</h3>
+                        <span class="u-style small" (click)="showUpload('intro_general','Upload Intro
+                          Video')">Upload Video Here</span>
+                      </div>
+                    </div>
+  
+                  </div>
+  
+                </div>
+              </section>
+            </main>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <app-uploader [(showUploader)]="isUploaderShowing" [uploadTitle]="uploadTitle" [uploadType]="uploadType"
+    (messageEvent)="getUploadURL($event)" (closeUploaderEvent)="listenCloseUploader($event)"></app-uploader>
+  
+  <modal-dialog id="modal1">
+    <div class="text-center">
+      <h4>Course Preview: {{currentCourse.title}}</h4>
+      <div class="video-display mt-1 mb-2" *ngIf="currentCourse.intro_video">
+        <!--Display the video here!-->
+        <plyr plyrTitle="Course Video" style="height: 300px;" [plyrSources]="course_video_source"></plyr>
+      </div>
+      <div class="text-center text-muted p-3" style="border: 1px solid #cccccc;" *ngIf="currentCourse.intro_video">
+        <p>You have not uploaded any intro video for this course</p>
+      </div>
+      <!--Display the Course Outline Here-->
+      <!--Meant to hold the sections for any given course-->
+      <div class="p-2">
+        <div class="section-wrapper mb-2" *ngFor="let section of currentCourse.sections; let i= index">
+          <p class="section-title">{{section.title}}</p>
+          <div class="ml-2" *ngFor="let topic of section.topics; let j= index">
+            <div class="lessons-list collapse show">
+              <div class="lesson-card">
+                <div class="lesson-status">
+                  <i class="fa fa-play-circle" *ngIf="topic.files[0].type == 'Video'"></i>
+                  <i class="fa fa-music" *ngIf="topic.files[0].type == 'Audio'"></i>
+                </div>
+                <div class="lesson-details">
+                  <h6 class="lesson-title text-truncate">{{topic.title}}</h6>
+                  <span class="lesson-type">{{topic.files[0].type}} Lesson</span>
+                </div>
+                <div class="pt-2" style="margin-left:20px">
+                  <button class="btn btn-primary" (click)="previewCourseVideo(i, j)"><i class="fa fa-play"></i>
+                    Preview</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="text-center text-muted p-3 mb-2" style="border: 1px solid #cccccc;" *ngIf="!currentCourse.sections">
+        <p>Oops!, this course does not have any course content</p>
+      </div>
+  
+      <button class="btn btn-success" (click)="closeDialog('modal1');"><i class="fa fa-check"></i> Done</button>
+    </div>
+  </modal-dialog>
+  

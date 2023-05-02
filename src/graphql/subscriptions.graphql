@@ -1,0 +1,11 @@
+# this is an auto generated file. This will be overwritten
+subscription OnCreateApp_activation_tbl {
+  onCreateApp_activation_tbl {
+    activation_id
+    app_id
+    customer_id
+    activation_date
+    activation_status
+    deactivation_date
+  }
+}

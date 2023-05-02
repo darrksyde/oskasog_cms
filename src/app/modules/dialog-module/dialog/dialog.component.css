@@ -1,0 +1,58 @@
+.overlay {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.7);
+  align-items: center;
+  justify-content: center;
+  z-index: 99998;
+}
+
+.dialog {
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.25), 0 10px 10px rgba(0, 0, 0, 0.22);
+  background-color: white;
+  width: 50%;
+  min-height: 30%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  justify-content: space-between;
+  z-index: 99999;
+}
+
+.dialog-heading {
+  background-color: #3c7edc;
+  padding: 5px;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  height: 2.5em;
+  color: #ffffff;
+}
+
+.dialog-body {
+  padding: 10px;
+  min-height: 50px;
+}
+
+.dialog-footer {
+  align-self: flex-start;
+}
+
+.btn-primary {
+  background:#3c7edc;border-radius:5px;color:#fff; border: none;
+}
+
+.btn-primary, .btn-secondary {
+  min-width: 1em;
+}
+
+@media only screen and (max-width: 600px) {
+  .dialog {
+    width: 95%;
+    height: auto;
+  }
+}

@@ -1,0 +1,42 @@
+<main class="">
+    <section class="container mt-3">
+      <h4>Account Summary</h4>
+      <div class="row mt-5">
+        <div class="col-md-3">
+          <div class="auth-card">
+              <div class="text-center p-3">
+                <i class="fa fa-book fa-4x"></i>
+              </div>
+              <p class="text-center label-title"><span class="total-label">{{summary.total_courses}}</span>Total Courses</p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="auth-card">
+              <div class="text-center p-3">
+                  <i class="fa fa-users fa-4x"></i>
+                </div>
+                <p class="text-center label-title"><span class="total-label">{{summary.total_students}}</span>Total Students</p>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="auth-card">
+              <div class="text-center p-3">
+                  <i class="fa fa-line-chart fa-4x"></i>
+                </div>
+                <p class="text-center label-title"><span class="total-label">{{summary.total_page_views}}</span>Page Views</p>
+          </div>
+        </div>
+
+        <!--<div class="col-md-3">
+          <div class="auth-card">
+              <div class="text-center p-3">
+                  <i class="fa fa-money fa-4x"></i>
+              </div>
+              <p class="text-center label-title"><span class="total-label">{{summary.total_revenue | currency : 'N'}}</span>Total Revenue</p>
+          </div>
+        </div>-->
+      </div>
+    </section>
+</main>

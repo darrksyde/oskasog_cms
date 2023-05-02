@@ -1,0 +1,20 @@
+.inline-editor {
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed #000000;
+  width: 100%;
+  text-align: center
+}
+
+.editor-hint {
+  position: absolute;
+  font-size: 10px;
+  color: #c0c0c0;
+  top: 0;
+  right: 0;
+  padding-right: 5px;
+}
+
+.hide {
+  visibility: hidden;
+}

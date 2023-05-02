@@ -1,0 +1,21 @@
+# this is an auto generated file. This will be overwritten
+query GetApp_activation_tbl($activation_id: Int!) {
+  getApp_activation_tbl(activation_id: $activation_id) {
+    activation_id
+    app_id
+    customer_id
+    activation_date
+    activation_status
+    deactivation_date
+  }
+}
+query ListApp_activation_tbls {
+  listApp_activation_tbls {
+    activation_id
+    app_id
+    customer_id
+    activation_date
+    activation_status
+    deactivation_date
+  }
+}

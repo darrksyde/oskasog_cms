@@ -1,0 +1,11 @@
+<div class="overlay" (click)="onOverlayClicked($event)">
+  <div class="dialog" (click)="onDialogClicked($event)">
+    <div class="dialog-heading">{{d.data.title}}</div>
+    <div class="dialog-body text-center">{{d.data.message}}</div>
+    <div class="d-flex justify-content-end mt-4 pb-2 pr-2">
+        <button class="btn btn-primary mr-2" (click)="onConfirm()">{{d.data.confirm ? (d.data.yes_label ? d.data.yes_label : 'Yes') : 'Ok'}}</button>
+        <button class="btn btn-secondary" *ngIf="d.data.confirm" (click)="onDismiss()">{{d.data.no_label ? d.data.no_label : 'No'}}</button>
+    </div>
+
+  </div>
+</div>

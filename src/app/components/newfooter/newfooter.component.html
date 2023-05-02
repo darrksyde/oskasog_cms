@@ -1,0 +1,209 @@
+<footer>
+  <!--<div class="container text-sm-left">
+    <div class="row">
+      <div class="col-lg-2 col-md-3 col-6">
+        <ul class="list-unstyled">
+          <li class="mt-0 mb-4 title">Quick Links</li>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/becometrainer">Become a Trainer</a></li>
+          <li><a href="https://workshops.traindemy.com">Workshops</a></li>
+          <li><a routerLink="/login">Log In</a></li>
+          <li><a routerLink="/register">Sign Up</a></li>
+          <li><a routerLink="/giftcourse">Gift Course</a></li>
+          <li><a href="https://traindemymedia.medium.com/" target="_blank">Blog</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <ul class="list-unstyled">
+          <li class="mt-0 mb-4 title">About</li>
+          <li><a routerLink="/about">About Us</a></li>
+          <li><a routerLink="/about/team">Our Team</a></li>
+          <li><a routerLink="/home/how">How It Works</a></li>
+          <li><a routerLink="/faq">FAQs</a></li>
+          <li class="">
+            <div class="dropdown">
+              <a class="nav-link p-0" role="button" id="currency-thumbnail-dropdown" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <span>Currency ({{appService.preferred_currency}})</span>
+                <svg class="feather">
+                  <use xlink:href="./../../assets/img/feather-sprite.svg#chevron-down" />
+                </svg>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="currency-thumbnail-dropdown">
+                <a class="dropdown-item text-danger" (click)="appService.setPreferredCurrency('NGN')">NGN</a>
+                <a class="dropdown-item text-danger" (click)="appService.setPreferredCurrency('USD')">USD</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <ul class="list-unstyled">
+          <li class="mt-0 mb-4 title">Legal</li>
+          <li><a routerLink="/privacy">Privacy Policy</a></li>
+          <li><a routerLink="/terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-12 order-sm-3 order-lg-0 order-3 mt-4 mt-lg-0 col-12">
+        <ul class="list-unstyled">
+          <li class="mt-0">
+            <p class="join">Be The First To Know About Our new updates</p>
+          </li>
+          <li>
+            <form>
+              <div class="input-group pt-2">
+                <input type="email" name="email" [(ngModel)]="email" class="form-control" placeholder="e.g me@domain.com" aria-label="" />
+                <div class="input-group-append">
+                  <button class="btn" (click)="subscribeToNewsLetter()" type="button" [disabled]="is_operation_in_progress">{{is_operation_in_progress ? 'Please Wait!' :'Join' }}</button>
+                </div>
+              </div>
+            </form>
+          </li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 offset-lg-1 col-6 mt-4 mt-md-0">
+        <ul class="list-unstyled">
+          <li class="mt-0 mb-4 title">Contact</li>
+          <li>
+            <address class="d-none d-lg-block">
+              PTL Towers, 3 Ajao Road<br />Adeniyi Jones, <br />Ikeja Lagos.
+            </address>
+            <address class="d-md-none">
+              PTL Towers, 3 Ajao Road, Adeniyi Jones, Ikeja Lagos
+            </address>
+          </li>
+          <li>
+            <ul class="list-inline pt-3">
+              <li class="list-inline-item">
+                <a href="https://web.facebook.com/traindemy" target="_blank">
+                  <svg class="feather">
+                    <use xlink:href="./../../assets/img/feather-sprite.svg#facebook" />
+                  </svg>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://www.linkedin.com/company/traindemy/" target="_blank">
+                  <svg class="feather">
+                    <use xlink:href="./../../assets/img/feather-sprite.svg#linkedin" />
+                  </svg>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://twitter.com/traindemy" target="_blank">
+                  <svg class="feather">
+                    <use xlink:href="./../../assets/img/feather-sprite.svg#twitter" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>-->
+  <div class="foot">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <hr />
+        </div>
+        <div class="col-4">
+          <p class="pt-4">
+            <span class="nigeria-flag"><img src="./../../assets/img/nigerian-flag.svg" class="img-fluid"
+                alt="" /></span>
+          </p>
+        </div>
+        <div class="col-8">
+          <p class="pt-4 text-right">Copyright © 2021 Traindemy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- <footer *ngIf="authService.isLoggedIn()">
+  <div class="container text-center text-sm-left">
+    <div class="row">
+      <div class="col-lg-2 col-md-3 col-6">
+        <ul class="list-unstyled">
+          <li class="mt-0 mb-4 title">Quick Links</li>
+          <li><a routerLink="/">Home</a></li>
+          <li><a routerLink="/becometrainer">Become a Trainer</a></li>
+          <li><a href="https://workshops.traindemy.com">Workshops</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <ul class="list-unstyled">
+          <li class="mt-0 mb-4 title">About</li>
+          <li><a routerLink="/about">About Us</a></li>
+          <li><a routerLink="/faq">FAQs</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <ul class="list-unstyled">
+          <li class="mt-0 mb-4 title">Actions</li>
+          <li><a routerLink="/giftcourse">Gift Course</a></li>
+          <li class="">
+            <div class="dropdown">
+              <a class="nav-link p-0" role="button" id="currency-thumbnail-dropdown" data-toggle="dropdown"
+                aria-haspopup="true" aria-expanded="false">
+                <span>Currency ({{appService.preferred_currency}})</span>
+                <svg class="feather">
+                  <use xlink:href="./../../assets/img/feather-sprite.svg#chevron-down" />
+                </svg>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="currency-thumbnail-dropdown">
+                <a class="dropdown-item text-danger" (click)="appService.setPreferredCurrency('NGN')">NGN</a>
+                <a class="dropdown-item text-danger" (click)="appService.setPreferredCurrency('USD')">USD</a>
+              </div>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 col-6">
+        <ul class="list-unstyled">
+          <li class="mt-0 mb-4 title">Legal</li>
+          <li><a routerLink="/privacy">Privacy Policy</a></li>
+          <li><a routerLink="/terms">Terms & Conditions</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2 col-md-3 offset-lg-1 col-6 mt-4 mt-md-0">
+        <ul class="list-unstyled">
+          <li class="mt-0 mb-2 title">Contact</li>
+          <li>
+            <address class="d-none d-lg-block">
+              PTL Towers, 3 Ajao Road<br />Adeniyi Jones, <br />Ikeja Lagos.
+            </address>
+            <address class="d-md-none">
+              PTL Towers, 3 Ajao Road, Adeniyi Jones, Ikeja Lagos
+            </address>
+          </li>
+          <li>
+            <ul class="list-inline pt-1">
+              <li class="list-inline-item">
+                <a href="https://web.facebook.com/traindemy" target="_blank">
+                  <svg class="feather">
+                    <use xlink:href="./../../assets/img/feather-sprite.svg#facebook" />
+                  </svg>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://www.linkedin.com/company/traindemy/" target="_blank">
+                  <svg class="feather">
+                    <use xlink:href="./../../assets/img/feather-sprite.svg#linkedin" />
+                  </svg>
+                </a>
+              </li>
+              <li class="list-inline-item">
+                <a href="https://twitter.com/traindemy" target="_blank">
+                  <svg class="feather">
+                    <use xlink:href="./../../assets/img/feather-sprite.svg#twitter" />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer> -->

@@ -1,0 +1,71 @@
+.overlay {
+  position: fixed;
+  /* Sit on top of the page content */
+  /*display: none;*/
+  /* Hidden by default */
+  width: 100%;
+  /* Full width (cover the whole page) */
+  height: 100%;
+  /* Full height (cover the whole page) */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+
+  /* Black background with opacity */
+  z-index: 10;
+  /* Specify a stack order in case you're using a different order for other elements
+  cursor: pointer;
+  /* Add a pointer on hover */
+}
+
+.overlay-inner {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 80%;
+  height: 70%;
+  /*transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);*/
+  border: 1px dashed #cccccc;
+  border-radius: 5px;
+  z-index: 20;
+  background: #ffffff;
+}
+
+.inner-box {
+  position: relative;
+  width: 95%;
+  height: 100%;
+}
+
+.btn-bottom-right {
+  position: absolute;
+  bottom: 2%;
+  right: 0;
+  padding: 5px;
+  z-index: 50;
+
+}
+
+.upload-box {
+  display: none;
+}
+
+.upload-primary {
+  background: #3190D9;
+  border-radius: 5px;
+  border: 1px solid #3190D9;
+}
+
+.upload-close-button {
+  border-radius: 5px;
+  background: #f82d2d;
+  font-size: 9px
+}
+
+.upload-primary {
+  font-size: 1.2em;
+  color: #ffffff;
+}

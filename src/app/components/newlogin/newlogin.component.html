@@ -1,0 +1,76 @@
+<div class="navbar-pad"></div>
+<section class="auth pb-5" *ngIf="!is_signup_successful">
+  <div class="container pb-5">
+    <div class="col-lg-5 col-md-8 col-12 mx-auto pt-md-5 pt-3">
+      <div class="card">
+        <h5 class="text-center text-md-left">Log In</h5>
+        <a class="social btn btn-block" (click)="FBLogin()">
+          <img src="./../../assets/img/icons/facebook-icon.svg" alt="" />
+          <span>Continue with Facebook</span>
+        </a>
+        <a class="social btn btn-block google" (click)="GoogleLogin()">
+          <img src="./../../assets/img/icons/google-icon.svg" alt="" />
+          <span>Continue with Google</span>
+        </a>
+        <div class="mt-4">
+          <div class="alert alert-danger" role="alert" *ngIf="is_error">
+            {{error_message}}
+          </div>
+          <form class="mt-1">
+            <p class="text-center text-muted mb-3">OR</p>
+            <div class="form-group">
+              <input type="email" name="uname" class="form-control" placeholder="Email" [(ngModel)]="username" />
+            </div>
+            <div class="form-group">
+              <span class="eye-icon" (click)="togglePwInputType = !togglePwInputType">
+                <svg class="feather">
+                  <use xlink:href="./../../assets/img/feather-sprite.svg#eye" />
+                </svg>
+              </span>
+              <input
+                type="{{!togglePwInputType ? 'password' : 'text'}}"
+                class="form-control"
+                placeholder="Password"
+                name="pword"
+                (keypress.enter)="login()"
+                [(ngModel)]="password"
+              />
+            </div>
+            <div class="form-group">
+              <button type="submit" class="btn btn-block" (click)="login()" style="width: 100%;">
+                <span *ngIf="!isOperationInProgress">Log In</span>
+                <div class="progress-spinner" *ngIf="isOperationInProgress"></div>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <p class="mt-4 text-center">
+        <strong>
+          Don't have an account?
+          <a routerLink="/register">Sign Up</a>
+        </strong>
+        <strong class="d-block mt-4">
+          <a routerLink="/forgotpassword">Forgot Password?</a>
+        </strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- <app-overlayloader [description]="truecaller_description" *ngIf="isTruecallerOperationInProgress || isLoginSuccessful || begin_social_login || is_signup_successful"></app-overlayloader> -->
+
+<div class="custom-auth-card text-center" *ngIf="begin_social_login || is_signup_successful" style="position: absolute; z-index: 99999; width: 80%; top: 20%; left: 10%;">
+  <div *ngIf="isOperationInProgress" class="progress-spinner"></div>
+
+  <div *ngIf="is_signup_successful && !isOperationInProgress">
+    <h4 style="margin-top: 30px;" class="mb-2">Congratulations</h4>
+    <p class="mb-1">{{appService.fireauth.currentUser | async}}</p>
+    <h5>Your registration was successful, welcome to Traindemy</h5>
+    <h6 class="mt-2">Learn, Create, Grow</h6>
+    <i class="fa fa-check-circle text-success fa-3x mt-5 mb-5"></i>
+    <div class="">
+      <button class="btn btn-primary" [disabled]="isOperationInProgress" (click)="completeSignIn()">Continue</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,645 @@
+<main class="static">
+    <!--   <section class="inner-pages-heading">
+      <h3 class="text-center">Create your Course</h3>
+    </section> -->
+    <section class="container">
+      <div class="pt-2" *ngIf="!course_create_init">
+        <h5><span style="cursor: pointer;" (click)="course_create_init = true;">Create Content</span> >> <span>{{lms_course.course_type}}</span></h5>
+      </div>
+      <div class="pt-5" *ngIf="course_create_init">
+
+        <div class="row">
+          <div class="col-md-5" style="float: none; margin: auto;">
+            <div class="auth-card text-center">
+              <h4>Single Media</h4>
+              <p>Create a one-off single video, audio or PDF content</p>
+              <button class="btn btn-primary" (click)="selectMediaType('Single')">Select</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-5" style="float: none; margin: auto;">
+            <div class="auth-card text-center">
+              <h4>Course Content</h4>
+              <p>Create content in curriculum style using a learning management system</p>
+              <button class="btn btn-primary" (click)="selectMediaType('Course Content')">Select</button>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="row justify-content-center" *ngIf="!course_create_init">
+        <div class="col-md-12">
+          <div id="courseWizNav" class="course-wizard">
+            <a (click)="switchStep(1)" class="steps">
+              <span class="number" *ngIf="curr_course_id == null">1</span>
+              <span class="done" *ngIf="curr_course_id != null"><i class="fa
+                  fa-check"></i></span>
+              <span class="text">Course Description</span>
+            </a>
+            <a (click)="switchStep(2)" class="steps">
+              <span class="number" *ngIf="course.thumbnail == null">2</span>
+              <span class="done" *ngIf="course.thumbnail != null"><i class="fa fa-check"></i></span>
+              <span class="text">Course Thumbnail</span>
+            </a>
+            <a (click)="switchStep(3)" class="steps">
+              <span class="number" *ngIf="course.sections.length <= 2">3</span>
+              <span class="done" *ngIf="course.sections.length > 2"><i class="fa fa-check"></i></span>
+              <span class="text">Curriculum Section</span>
+            </a>
+          </div>
+        </div>
+        <div class="col-md-8 col-xs-10">
+          <hr>
+          <div class="my-5">
+            <!--Add the form for new course here-->
+            <form class="step-box" *ngIf="currentStep == 1">
+              <h4>Create Content <span class="small text-muted">(Course)</span></h4>
+              <div class="form-group">
+                <label>Course Title</label>
+                <input type="text" name="title" [(ngModel)]="lms_course.title" placeholder="" class="form-control text-muted">
+              </div>
+  
+              <div class="form-group">
+                <label>Summary</label>
+                <textarea name="summary" class="form-control" [(ngModel)]="lms_course.overview" rows="3"></textarea>
+              </div>
+  
+              <div class="form-group">
+                <label>Instructor Name</label>
+                <input type="text" name="ins_name" [(ngModel)]="lms_course.course_instructor" placeholder=""
+                  class="form-control text-muted">
+              </div>
+  
+              <!--<div class="form-group">
+                <label>Pricing Plans</label>
+                <div class="col-12 p-2">
+                          <label class="mr-3">
+                            <input type="radio" name="currency" value="NGN" [(ngModel)]="course.currency"> NGN
+                          </label>
+                          <label>
+                            <input type="radio" name="currency" value="USD" [(ngModel)]="course.currency"> USD
+                          </label>
+                </div>
+                  <div class="row">
+                    <div class="col-lg-3 col-xl-3 col-md-3 col-sm-6 col-xs-6">
+                      <div class="plan-box text-center">
+                        <p>1 Month Subscription</p>
+                        <label class="check-container">
+                            <input type="checkbox" name="monthly_plan" [(ngModel)]="course.plans.monthly.available" class="mb-2">
+                            <span class="checkmark"></span>
+                        </label>
+                        <input type="text" name="monthly_plan1" [(ngModel)]="course.plans.monthly.amount" class="form-control" [disabled]="!course.plans.monthly.available">
+                      </div>
+                    </div>
+  
+                    <div class="col-lg-3 col-xl-3 col-md-3 col-sm-6 col-xs-6">
+                        <div class="plan-box text-center">
+                          <p>3 Months Subscription</p>
+                          <label class="check-container">
+                              <input type="checkbox" name="quarterly_plan" [(ngModel)]="course.plans.quarterly.available" class="mb-2">
+                              <span class="checkmark"></span>
+                          </label>
+                          <input type="text" name="quarterly_plan1" [(ngModel)]="course.plans.quarterly.amount" class="form-control" [disabled]="!course.plans.quarterly.available">
+                        </div>
+                    </div>
+  
+                    <div class="col-lg-3 col-xl-3 col-md-3 col-sm-6 col-xs-6">
+                        <div class="plan-box text-center">
+                          <p>6 Months Subscription</p>
+                          <label class="check-container">
+                              <input type="checkbox" name="biannually_plan" [(ngModel)]="course.plans.biannually.available" class="mb-2">
+                              <span class="checkmark"></span>
+                          </label>
+                          <input type="text" name="biannually_plan1" [(ngModel)]="course.plans.biannually.amount" class="form-control" [disabled]="!course.plans.biannually.available">
+                        </div>
+                    </div>
+  
+  
+                    <div class="col-lg-3 col-xl-3 col-md-3 col-sm-6 col-xs-6">
+                        <div class="plan-box text-center">
+                          <p>12 Months Subscription</p>
+                          <label class="check-container">
+                              <input type="checkbox" name="annually_plan" [(ngModel)]="course.plans.annually.available" class="mb-2">
+                              <span class="checkmark"></span>
+                          </label>
+                          <input type="text" name="annually_plan1" [(ngModel)]="course.plans.annually.amount" class="form-control" [disabled]="!course.plans.annually.available">
+                        </div>
+                    </div>
+  
+                  </div>
+  
+              </div>-->
+  
+              <!--<div class="form-group">
+                <label>Purchase Pricing Type <i tooltip="Specify how you want your content to be accessed"
+                    class="fa fa-question-circle"></i></label>
+                <div class="col-12 p-2">
+                  <label class="mr-3">
+                    <input type="radio" name="purchase_type" value="lifetime" [(ngModel)]="course.purchase_type"> Life
+                    Time Access <i tooltip="Learners purchase your course once and have access to it anytime"
+                      class="fa fa-question-circle"></i>
+                  </label>
+                  <label>
+                    <input type="radio" name="purchase_type" value="limited" [(ngModel)]="course.purchase_type"> Limited
+                    Time Access <i tooltip="Learners purchase your course and have access for a specified period of time"
+                      class="fa fa-question-circle"></i>
+                  </label>
+                </div>
+              </div>-->
+  
+              <!--<div class="form-group">
+                <div class="d-flex justify-content-between">
+                  <div class="form-group" style="margin-right: 5px;">
+                    <label>Amount (USD) <i tooltip="Enter price in dollars, we'll handle conversions"
+                        class="fa fa-question-circle"></i></label>
+                    <input type="text" class="form-control" name="amount" [(ngModel)]="course.amount">
+                  </div>
+  
+                  <div class="form-group">
+                    <fieldset [disabled]="course.purchase_type === 'lifetime'">
+                      <label>Duration</label>
+                      <div class="d-flex justify-content-between">
+                        <input type="text" class="form-control" style="margin-right: 5px;" name="duration_number"
+                          [(ngModel)]="course.duration_number">
+                        <select name="duration_type" class="form-control" [(ngModel)]="course.duration_type">
+                          <option value="">--Select--</option>
+                          <option value="week">Weeks</option>
+                          <option value="month">Months</option>
+                        </select>
+                      </div>
+                    </fieldset>
+                  </div>
+  
+                </div>
+              </div>-->
+  
+              <div class="form-group" style="text-align: right">
+                <button class="btn btn-primary rounded-button" [disabled]="!isValid || isSaveOperationInProgress"
+                  (click)="addCourse()" type="button">
+                  <span *ngIf="!isSaveOperationInProgress">Save</span>
+                  <div class="progress-spinner" *ngIf="isSaveOperationInProgress"></div>
+                </button>
+              </div>
+            </form>
+  
+            <!--add preview/intro form here-->
+            <div class="step-box mt-3" *ngIf="currentStep == 2">
+              <div class="">
+                <h4 class="mb-2">Upload Course Thumbnail</h4>
+                <button class="btn btn-primary" style="border-radius:3px"
+                  (click)="showUploadDialog('course_thumbnail', 'Upload Course Thumbnail')">Upload Course
+                  Thumbnail</button>
+              </div>
+  
+              <div class="video-display-part">
+                <div class="display-video mt-2" *ngIf="course.thumbnail ==
+                  null">
+                  <div class="row h-100">
+                    <div class="col-sm-12 text-center my-auto" style="margin-top:
+                      auto; margin-bottom: auto">
+                      <div class="text-muted mt-5 p-3">
+                        <h4>You have not uploaded the thumbnail for this Course yet</h4>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="video-display mt-3 mb-2" *ngIf="course.thumbnail != null"
+                  [ngStyle]="{'background-image':'url(' + course.thumbnail + ')'}">
+                  <!--Display the video here!-->
+                  <!--<plyr plyrTitle="Intro Video" [plyrSources]="intro_videoSources"></plyr>-->
+                </div>
+  
+              </div>
+  
+  
+              <div style="text-align: right; padding: 5px;" class="mb-1">
+                <button class="btn btn-primary rounded-button" [disabled]="!hasChanges" (click)="saveIntroVideo()"><i
+                    class="fa fa-spinner" *ngIf="isOperationInProgress"></i> Save
+                  <i class="fa fa-diskette"></i></button>
+  
+                <button class="btn btn-outline-primary rounded-button ml-2" *ngIf="course.intro_video.file != null"
+                  (click)="removeIntroVideo()"><i class="fa fa-trash"></i> Delete
+                  Thumbnail <i class="fa fa-spinner" *ngIf="isOperationInProgress"></i></button>
+              </div>
+  
+              <div class="share-on-social-media text-center mt-5 mb-2" *ngIf="course.intro_video.file != null">
+                <button class="btn btn-outline-primary rounded-button" (click)="shareFB()">Share on
+                  Social Media</button>
+              </div>
+            </div>
+  
+            <!--Add the Content and Quiz Here-->
+            <div class="course-content step-box" *ngIf="currentStep == 3">
+              <h4 class="text-center mb-2 p-2">Create your Course Content
+                <span class="small"><i class="fa fa-question-circle"
+                    tooltip="Use this section to upload your course videos"></i></span></h4>
+              <!--Meant to hold the sections for any given course-->
+              <div class="section-wrapper mb-2" *ngFor="let section of
+                course.sections; let i= index" style="position: relative">
+  
+                <div class="remove-topic" *ngIf="course.sections.length > 1">
+                  <span class="text-info mb-2" *ngIf="i !== course.sections.length-1"
+                    tooltip="click to move this section down" (click)="swapSection(i, 'down')"><i
+                      class="fa fa-arrow-down"></i></span>
+                  <span class="text-info mb-2 ml-3" *ngIf="i !== 0" tooltip="click to move this section up"
+                    (click)="swapSection(i, 'up')"><i class="fa fa-arrow-up"></i></span>
+                </div>
+  
+                <app-inlineditor [name]="'course_section'" id="step11" class="section-title" [inputModel]="section.title"
+                  [defaultText]="'Enter Section Title'" (inputData)="getSectionTitle($event, i)">
+                </app-inlineditor>
+  
+                <div (dndDragover)="onDragover($event)" (dndDrop)="onDrop($event)">
+                  <!--optional placeholder element for dropzone-->
+                  <!--will be removed from DOM on init-->
+                  <div style="border: 1px #c9c9c9 dashed; border-radius: 5px; padding: 15px;" dndPlaceholderRef>
+                    <span class="small text-muted">Move Here</span>
+                  </div>
+                  <div class="" *ngFor="let topic of course.sections[i].topics; let j= index">
+  
+                    <!--a dropzone-->
+                    <!--to allow dropping content that is not [dndDraggable] set dndAllowExternal to true
+                    <section dndDropzone
+                    (dndDragover)="onDragover($event)"
+                    (dndDrop)="onDrop($event)">
+  
+                    optional placeholder element for dropzone-->
+                    <!--will be removed from DOM on init
+                    <div style="border: 1px #c9c9c9 dashed; border-radius: 5px; padding: 15px;" dndPlaceholderRef>
+                      <span class="small text-muted"czaaz>Move Here</span>
+                    </div>
+  
+                    </section>-->
+  
+                    <!--a draggable element
+                    <div [dndDraggable]="draggable.data"
+                    [dndEffectAllowed]="draggable.effectAllowed"
+                    [dndDisableIf]="draggable.disable"
+                    (dndStart)="onDragStart($event)"
+                    (dndCopied)="onDraggableCopied($event)"
+                    (dndLinked)="onDraggableLinked($event)"
+                    (dndMoved)="onDraggableMoved($event)"
+                    (dndCanceled)="onDragCanceled($event)"
+                    (dndEnd)="onDragEnd($event)">
+  
+                    if [dndHandle] is used inside dndDraggable drag can only start from the handle
+                    <div *ngIf="draggable.handle"
+                        dndHandle>HANDLE
+                    </div>
+  
+                    draggable ({{draggable.effectAllowed}}) <span [hidden]="!draggable.disable">DISABLED</span>
+  
+                    optionally select a child element as drag image
+                    <div dndDragImageRef>DRAG_IMAGE</div>
+  
+                    </div>-->
+  
+                    <div class="lessons-list collapse show" [dndDraggable]="getDragabbleData(i, j)"
+                      [dndEffectAllowed]="draggable.effectAllowed" [dndDisableIf]="draggable.disable"
+                      (dndStart)="onDragStart($event)" (dndCopied)="onDraggableCopied($event)"
+                      (dndLinked)="onDraggableLinked($event)" (dndMoved)="onDraggableMoved($event)"
+                      (dndCanceled)="onDragCanceled($event)" (dndEnd)="onDragEnd($event)"
+                      *ngIf="topic_saved_tracker[i][j].is_saved" title="drag item to swap positions"
+                      style="cursor: pointer;">
+                      <div class="lesson-card d-flex" style="position: relative;">
+                        <div class="lesson-status">
+                          <i class="fa fa-play-circle" *ngIf="topic.files[current_file_index].type == 'Video'"></i>
+                          <i class="fa fa-music" *ngIf="topic.files[current_file_index].type == 'Audio'"></i>
+                        </div>
+                        <div class="lesson-details">
+                          <h6 class="lesson-title text-truncate">{{topic.title}}</h6>
+                          <span class="lesson-type">{{topic.files[current_file_index].type}} Lesson</span>
+                        </div>
+                        <div class="action-buttons pt-2" style="position: absolute; right: 0; padding-right: 5px;">
+                          <button class="btn btn-danger course-btn mr-2" tooltip="remove this topic"
+                            (click)="removeTopic(i, j)"><i class="fa fa-trash"></i> <span class="cs-btn"></span></button>
+                          <button class="btn btn-primary course-btn mr-2" tooltip="preview this topic"
+                            (click)="previewCourseVideo(i, j)"><i class="fa fa-play"></i> <span
+                              class="cs-btn"></span></button>
+                          <button class="btn btn-warning course-btn" tooltip="edit this topic"
+                            (click)="editCourseTopic(i, j)"><i class="fa fa-edit"></i> <span
+                              class="cs-btn"></span></button>
+                        </div>
+                      </div>
+                    </div>
+                    <div *ngIf="topic_saved_tracker[i][j].is_saved" class="action-buttons-alt text-center"
+                      style="margin-top: -12px;">
+                      <button class="btn btn-danger btn-sm mr-2" tooltip="remove this topic"
+                        (click)="removeTopic(i, j)"><i class="fa fa-trash"></i> <span class="cs-btn"></span></button>
+                      <button class="btn btn-primary btn-sm mr-2" tooltip="preview this topic"
+                        (click)="previewCourseVideo(i, j)"><i class="fa fa-play"></i> <span
+                          class="cs-btn"></span></button>
+                      <button class="btn btn-warning btn-sm" tooltip="edit this topic" (click)="editCourseTopic(i, j)"><i
+                          class="fa fa-edit"></i> <span class="cs-btn"></span></button>
+                    </div>
+                    <!--Enable user to edit course topic-->
+                    <div *ngIf="!topic_saved_tracker[i][j].is_saved" class="subsection-wrapper"
+                      style="position: relative">
+                      <span class="remove-topic text-danger mb-2" (click)="removeEmptyTopic(i,j)"><i
+                          class="fa fa-times"></i></span>
+                      <div class="row">
+                        <div class="col-md-12">
+                          <app-inlineditor [name]="'eTitle'" id="step12" class="topic text-muted mb-2"
+                            [inputModel]="course.sections[i].topics[j].title" [defaultText]="'Enter Topic Title'"
+                            (inputData)="getTopicTitle($event, i, j)">
+                          </app-inlineditor>
+                          <div class="row mt-1">
+                            <div class="col-md-6">
+                              <div class="" id="step13" *ngIf="!topic_saved_tracker[i][j].is_saved">
+                                <label class="pr-3"><input type="radio" name="content_type{{j}}" value="Video"
+                                    [ngModel]="topic.files[current_file_index].type" (click)="showCourseUploadDialog('course_upload_video',
+                                    'Upload
+                                    Video Content for this Topic', i, j)">
+                                  <span class="pl-2"><i class="fa fa-play-circle"></i></span>
+                                  Video</label>
+                                <label><input type="radio" name="content_type{{j}}" value="Audio"
+                                    [ngModel]="topic.files[current_file_index].type" (click)="showCourseUploadDialog('course_upload_audio',
+                                    'Upload
+                                    Audio Content for this Topic', i, j)">
+                                  <span class="pl-2"><i class="fa fa-music"></i>Audio</span></label>
+  
+                                <img src="../../../assets/img/transcript.png" class="ml-3 mb-1" style="cursor: pointer;"
+                                  title="Add Transcript to this topic" (click)="openTranscriptDialog(i, j)" width="32px"
+                                  height="32px">
+                              </div>
+                            </div>
+  
+                            <div class="col-md-6 mt-2" style="text-align: right">
+                              <!-- <button class="btn btn-primary rounded-button mr-2" id="step14" [disabled]="topic.title == null || topic.files[current_file_index].url === null" (click)="saveCourseTopic(i, j)" *ngIf="!topic_saved_tracker[i][j].is_saved"><i class="fa fa-save"></i> Save <i class="fa fa-spinner" *ngIf="isOperationInProgress"></i></button> -->
+                              <button class="btn btn-primary rounded-button mr-2" id="step14"
+                                [disabled]="topic.title === null || topic.title.length < 3"
+                                (click)="saveCourseTopic(i, j)" *ngIf="!topic_saved_tracker[i][j].is_saved"><i
+                                  class="fa fa-save"></i> Save <i class="fa fa-spinner"
+                                  *ngIf="isOperationInProgress"></i></button>
+                            </div>
+  
+                          </div>
+  
+                        </div>
+  
+  
+                      </div>
+  
+  
+  
+                    </div>
+  
+                  </div>
+                </div>
+  
+  
+                <!--Show quiz if its available for this course-->
+                <div (click)="previewQuiz(i)" style="cursor: pointer;" class="lessons-list collapse show"
+                  *ngIf="course.sections[i] && course.sections[i].quiz && course.sections[i].quiz.length !== 0">
+                  <div class="lesson-card">
+                    <div class="lesson-status">
+                      <i class="fa fa-edit"></i>
+                    </div>
+                    <div class="lesson-details">
+                      <h6 class="lesson-title text-truncate">Section Quiz</h6>
+                      <span class="lesson-type">{{course.sections[i].quiz.length}} Questions</span>
+                    </div>
+                    <!--                     <div class="pt-2" style="margin-left:20px">
+                        <button class="btn btn-danger course-btn mr-2" (click)="removeTopic(i, j)"><i class="fa fa-trash"></i> <span class="cs-btn"> Delete</span></button>
+                        <button class="btn btn-primary course-btn mr-2" (click)="previewCourseVideo(i, j)"><i class="fa fa-play"></i> <span class="cs-btn"> Preview</span></button>
+                        <button class="btn btn-warning course-btn" (click)="editCourseTopic(i, j)"><i class="fa fa-edit"></i> <span class="cs-btn"> Edit</span></button>
+                      </div> -->
+                  </div>
+                </div>
+  
+                <!--Show Resources if its available for this course-->
+                <div style="cursor: pointer;" class=""
+                  *ngIf="course.sections[i] && course.sections[i].resources && course.sections[i].resources.length !== 0">
+                  <div style="width: 100%; padding: 5px; border: 1px solid #EEEEEE;">
+                    <!-- <div class="lesson-status">
+                      <i class="fa fa-download"></i>
+                    </div> -->
+                    <div class="">
+                      <h6 class="lesson-title text-truncate">Resources</h6>
+                      <span class="small resource-file"
+                        *ngFor="let resource of course.sections[i].resources; let rindex = index">
+                        <a [href]="resource.file" target="_blank">{{getResourceFileName(resource)}}</a> <span
+                          class="delete small" title="Click to delete this item"
+                          (click)="removeResources(resource, i, rindex)"><i class="fa fa-times"></i></span>
+                      </span>
+                    </div>
+                    <!--                     <div class="pt-2" style="margin-left:20px">
+                      <button class="btn btn-danger course-btn mr-2" (click)="removeTopic(i, j)"><i class="fa fa-trash"></i> <span class="cs-btn"> Delete</span></button>
+                      <button class="btn btn-primary course-btn mr-2" (click)="previewCourseVideo(i, j)"><i class="fa fa-play"></i> <span class="cs-btn"> Preview</span></button>
+                      <button class="btn btn-warning course-btn" (click)="editCourseTopic(i, j)"><i class="fa fa-edit"></i> <span class="cs-btn"> Edit</span></button>
+                    </div> -->
+                  </div>
+                </div>
+  
+  
+  
+                <div class="col-md-12">
+                  <div class="row mt-2">
+                    <div class="col-md-6">
+                      <a class="btn btn-block btn-primary-blue
+                        rounded-button mb-2" title="Add Resources to Section" id="step16" (click)="showCourseUploadDialog('course_upload_resource', 'Upload
+                        Resources for this Section', i, 0)"><i class="fa fa-file-o"></i>
+                        Add Resources</a>
+                    </div>
+  
+                    <div class="col-md-6">
+                      <a class="btn btn-block btn-outline-primary rounded-button" title="Add Quiz to Section" id="step15"
+                        (click)="addQuiz(i)"><i class="fa fa-edit"></i> Add Quiz</a>
+                    </div>
+                  </div>
+                </div>
+  
+                <button class="btn btn-block btn-primary rounded-button mt-2" (click)="addTopic(i)">
+                  Add New Topic <i class="fa fa-pencil"></i>
+                </button>
+              </div>
+  
+              <button class="btn btn-block btn-outline-primary rounded-button
+                mt-3" (click)="addSection()" id="step17">
+                Add New Section <i class="fa fa-pencil"></i>
+              </button>
+  
+              <button class="btn btn-primary rounded-button mt-5" [disabled]="!isSwapChangesPending"
+                (click)="saveChanges()"><i class="fa fa-spinner" *ngIf="isOperationInProgress"></i> Save Changes
+                <i class="fa fa-diskette"></i></button>
+            </div>
+          </div>
+  
+          <hr>
+          <div class="row justify-content-center">
+            <div class="col-lg-12">
+              <div class="submit-course d-flex justify-content-between">
+                <a class="btn btn-outline-secondary btn-lg mb-5" (click)="showNext()">
+                  Next <i class="ml-2 fa fa-chevron-right"></i>
+                </a>
+  
+                <button class="btn btn-outline-secondary btn-lg mb-5" (click)="openDialog('modal4')" id="step18"
+                  [disabled]="course.sections.length === 0">
+                  Finish <i class="ml-2 fa fa-check"></i>
+                </button>
+              </div>
+  
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <app-uploader [showUploader]="isUploaderShowing" [uploadTitle]="uploadTitle" [uploadType]="uploadType"
+    [showThumbnailSelector]="isCourseIntroVideo" (closeUploaderEvent)="listenCloseUploader($event)"
+    (messageEvent)="getUploadURL($event)" (thumbnailImage)="getCourseThumbnail($event)"></app-uploader>
+  
+  
+  <modal-dialog id="modal1">
+    <div class="text-center">
+      <h4>Congratulations!</h4>
+      <p>You have just added a new Course, Click Next below to Add Course Display Photo for the Course</p>
+      <button class="btn btn-success" (click)="closeDialog('modal1', 'next');">Next <i
+          class="fa fa-chevron-right"></i></button>
+    </div>
+  </modal-dialog>
+  
+  <modal-dialog id="modal2">
+    <div class="text-center">
+      <h4>Slow your Roll!</h4>
+      <p>You have to enter Course Title and Description in Step 1 before adding content</p>
+      <button class="btn btn-success" (click)="closeDialog('modal2', 'navigate-step1');">TAKE ME THERE</button>
+    </div>
+  </modal-dialog>
+  
+  <modal-dialog id="modal3">
+    <div class="text-center">
+      <h4>Preview Video: {{previewTitle}}</h4>
+      <div class="video-display mt-3 mb-2">
+        <!--Display the video here!-->
+        <plyr plyrTitle="Course Video" [plyrSources]="course_video_source"></plyr>
+      </div>
+      <button class="btn btn-info" (click)="closeDialog('modal3', null);">Done</button>
+    </div>
+  </modal-dialog>
+  
+  <modal-dialog id="modal4">
+    <div class="text-center">
+      <h4>Congratulations!</h4>
+      <p>You have successfully completed your course creation journey!</p>
+      <div class="p-3 mb-2">
+        <img src="../../../assets/img/Success.png" style="width: 400px; height: 500px;">
+      </div>
+  
+      <button class="btn btn-success" (click)="closeDialog('modal4', 'preview');">Preview Course <i
+          class="fa fa-chevron-right"></i></button>
+    </div>
+  </modal-dialog>
+  
+  <modal-dialog id="modal5">
+    <div class="text-center">
+      <h5 class="p-3 mb-2">
+        {{ (course.sections.length !== 0) ? course.sections[transcript_section].topics[transcript_topic].title : 'Transcript' }}
+      </h5>
+      <div class="form-group">
+        <textarea class="form-control" [(ngModel)]="transcript_text" name="transcript" rows="7"></textarea>
+      </div>
+  
+      <div class="form-group">
+        <button class="btn btn-success" (click)="saveTranscript()"><i class="fa fa-diskette"></i> Save</button>
+      </div>
+  
+      <button class="btn btn-danger btn-sm" (click)="closeDialog('modal5', null);">Close <i
+          class="fa fa-chevron-right"></i></button>
+    </div>
+  </modal-dialog>
+  
+  <div class="overlay" *ngIf="showQuiz">
+    <div class="overlay-inner">
+      <div class="container">
+  
+        <div class="row">
+          <div class="col-md-12 text-center">
+            <h3>Add Quiz</h3>
+          </div>
+        </div>
+  
+        <div class="row">
+          <div class="col-md-12">
+            <label>Question</label>
+            <input type="text" name="question" [(ngModel)]="quiz.question" placeholder="Enter Question"
+              class="form-control">
+          </div>
+        </div>
+  
+  
+        <div class="row mt-3">
+          <div class="col-md-6">
+            Options
+          </div>
+  
+          <div class="col-md-6" style="text-align: right">
+            Correct Answer(s)
+          </div>
+        </div>
+  
+  
+        <div class="row">
+          <div class="col-md-12">
+            <div class="input-group mb-2" *ngFor="let option of quiz.options; let
+              i=index">
+              <div class="input-group-prepend">
+                <span class="input-group-text" id="basic-addon1">Option {{i+1}}</span>
+              </div>
+              <input type="text" name="option{{i}}" [(ngModel)]="option.text" class="form-control">
+              <div class="input-group-append">
+                <span class="input-group-text" id="basic-addon2">
+                  <input type="checkbox" name="check" [(ngModel)]="option.is_selected">
+                </span>
+              </div>
+            </div>
+  
+            <div style="display: block; text-align: right">
+              <button class="btn btn-group-sm btn-primary" (click)="saveQuestion()"><i class="fa fa-plus"></i></button>
+            </div>
+  
+          </div>
+        </div>
+  
+        <div class="row mt-3">
+          <div class="col-md-12">
+            <button class="btn btn-primary" (click)="closeQuiz()">Finish</button>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  </div>
+  
+  
+  <modal-dialog id="quizModal">
+    <div class="text-center">
+      <h4>Section Quiz <br> {{preview_quiz_section_title}}</h4>
+    </div>
+  
+    <div *ngIf="current_preview_quiz.length === 0" class="text-muted p-5" style="border: 1px dashed #c0c0c0">
+      <h5 class="text-center">You have not added any quiz to this sections</h5>
+    </div>
+  
+    <div class="quiz-question-box" style="position: relative;" *ngFor="let quiz of current_preview_quiz; let i=index">
+      <div class="question-box">{{quiz.question}}</div>
+      <ul class="quiz-items">
+        <li *ngFor="let option of quiz.options; let j=index">
+          <label>{{(j+1)+'.'}} {{option.text}}</label>
+        </li>
+      </ul>
+      <div style="position: absolute; right: 0; top: 0; margin-top: 50px; margin-right: 30px;">
+        <button class="btn btn-danger" (click)="deleteQuizQuestion(i)"><i class="fa fa-trash"></i> Delete</button>
+      </div>
+  
+    </div>
+  
+    <div class="text-center mt-3">
+      <button class="btn btn-sm btn-danger" (click)="closeDialog('quizModal', null)">Close</button>
+    </div>
+  </modal-dialog>
+  

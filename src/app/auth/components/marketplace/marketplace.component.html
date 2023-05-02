@@ -1,0 +1,94 @@
+<main class="static">
+    <div class="container">
+      <div class="m-2">
+        <h3 class="mt-2">Courses Marketplace</h3>
+      </div>
+      <section class="courses" style="padding-top: 0.3em">
+        <div class="row p-3">
+          <div class="col px-3 px-md-0 pt-3">
+            <div class="grid courses">
+              <div *ngFor="let course of courses; let i=index">
+                <div class="img" routerLink="/course/{{course.id}}">
+                  <img
+                    src="{{course.thumbnail != null ? course.thumbnail : '../../assets/img/samples/course-bg.jpg'}}"
+                    alt="Coure_Thumbnail" class="img-fluid" alt="" loading="lazy" />
+                </div>
+                <div>
+                <h6 routerLink="/course/{{course.id}}" class="title" title="{{course.title}}">{{course.title}}</h6>
+
+  
+                <small>By
+                    {{course.instructor}}
+                </small>
+                <div class="p-0">
+                    <h6 routerLink="/course/{{course.id}}" class="price" *ngIf="course.amount !== '0'">
+                      {{appService.getLocalAmount(course.amount) | currency: (appService.preferred_currency !== "NGN") ? '$' : '&#8358;'}}
+                    </h6>
+                    <h6 class="price" *ngIf="course.amount === '0'">FREE</h6>
+                    <!--<strong *ngIf="course.amount !== '0'">
+                      <span class="strike" style="padding-left: 5px;">
+                        {{appService.getLocalAmount(course.amount * 2) | currency : (appService.preferred_currency !== "NGN") ? '$' : '&#8358;'}}
+                      </span>
+                    </strong>-->
+                    <span class="mx-auto">&nbsp;</span>
+                </div>
+
+                <div class="d-flex justify-content-between p-0 mt-1">
+                    <button class="btn btn-primary btn-sm">Details</button>
+                    <button class="btn btn-success btn-sm">Purchase</button>
+                </div>
+  
+                </div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+  
+  <!--<modal-dialog id="modal1">
+      <div class="text-center">
+        <h4>Course Preview: {{currentCourse.title}}</h4>
+        <div class="video-display mt-1 mb-2" *ngIf="currentCourse.intro_video">
+            
+            <plyr plyrTitle="Course Video" style="height: 300px;" [plyrSources]="course_video_source"></plyr>
+        </div>
+        <div class="text-center text-muted p-3" style="border: 1px solid #cccccc;" *ngIf="currentCourse.intro_video">
+          <p>You have not uploaded any intro video for this course</p>
+        </div>
+        <!--Display the Course Outline Here
+            <!--Meant to hold the sections for any given course
+          <div class="p-2">
+            <div class="section-wrapper mb-2" *ngFor="let section of currentCourse.sections; let i= index">
+              <p class="section-title">{{section.title}}</p>
+              <div class="ml-2" *ngFor="let topic of section.topics; let j= index">
+                <div class="lessons-list collapse show">
+                    <div class="lesson-card">
+                      <div class="lesson-status">
+                        <i class="fa fa-play-circle" *ngIf="topic.files[0].type == 'Video'"></i>
+                        <i class="fa fa-music" *ngIf="topic.files[0].type == 'Audio'"></i>
+                      </div>
+                      <div class="lesson-details">
+                        <h6 class="lesson-title text-truncate">{{topic.title}}</h6>
+                        <span class="lesson-type">{{topic.files[0].type}} Lesson</span>
+                      </div>
+                      <div class="pt-2" style="margin-left:20px">
+                        <button class="btn btn-primary" (click)="previewCourseVideo(i, j)"><i class="fa fa-play"></i> Preview</button>
+                      </div>
+                    </div>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <div class="text-center text-muted p-3 mb-2" style="border: 1px solid #cccccc;" *ngIf="!currentCourse.sections">
+              <p>Oops!, this course does not have any course content</p>
+          </div>
+  
+          <button class="btn btn-success" (click)="closeDialog('modal1');"><i class="fa fa-check"></i> Done</button>
+      </div>
+  </modal-dialog>-->
+  

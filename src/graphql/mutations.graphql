@@ -1,0 +1,39 @@
+# this is an auto generated file. This will be overwritten
+mutation DeleteApp_activation_tbl($activation_id: Int!) {
+  deleteApp_activation_tbl(activation_id: $activation_id) {
+    activation_id
+    app_id
+    customer_id
+    activation_date
+    activation_status
+    deactivation_date
+  }
+}
+mutation CreateApp_activation_tbl(
+  $createApp_activation_tblInput: CreateApp_activation_tblInput!
+) {
+  createApp_activation_tbl(
+    createApp_activation_tblInput: $createApp_activation_tblInput
+  ) {
+    activation_id
+    app_id
+    customer_id
+    activation_date
+    activation_status
+    deactivation_date
+  }
+}
+mutation UpdateApp_activation_tbl(
+  $updateApp_activation_tblInput: UpdateApp_activation_tblInput!
+) {
+  updateApp_activation_tbl(
+    updateApp_activation_tblInput: $updateApp_activation_tblInput
+  ) {
+    activation_id
+    app_id
+    customer_id
+    activation_date
+    activation_status
+    deactivation_date
+  }
+}

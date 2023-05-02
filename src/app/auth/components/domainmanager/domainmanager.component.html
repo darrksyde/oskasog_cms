@@ -1,0 +1,158 @@
+<main class="static">
+    <section class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-12">
+          <div class="row">
+            <div class="col-md-6">
+              <form class="auth-card mt-3">
+                <div class="form-group">
+                  <label>Choose your Traindemy Subdomain</label>
+                  <div class="d-flex">
+                    <div class="flex-fill">
+                      <input type="text" name="customdomain" (keyup)="checkInput()" [(ngModel)]="current_subdomain"
+                        placeholder="yoursubdomain" style="text-align: right" [disabled]="isValid"
+                        class="form-control text-muted">
+                    </div>
+                    <div class="flex-fill pl-1 mt-1 text-muted">
+                      .traindemy.com
+                    </div>
+      
+                    <div class="flex-fill" *ngIf="isValidated">
+                      <i class="fa fa-check-circle fa-2x text-success" *ngIf="isValid"></i>
+                      <i class="fa fa-times fa-2x text-danger" *ngIf="!isValid"></i>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="row">
+                    <div class="col-md-6 col-xs-12">
+                      <button class="btn btn-primary rounded-button" *ngIf="!isValid" [disabled]="isValid" type="button"
+                        (click)="checkDomain()">
+                        <i class="fa fa-spinner" *ngIf="isOperationInProgress"></i> Get Subdomain</button>
+      
+                      <button class="btn btn-outline-primary rounded-button" *ngIf="isValid" type="button"
+                        (click)="changeSubdomain()">
+                        Change Subdomain</button>
+                    </div>
+      
+                    <div class="col-md-6 col-xs-10 domain-btn">
+                      <a class="btn btn-primary rounded-button" *ngIf="isValid" routerLink="/trainer/editpage">Next <i
+                          class="fa fa-anchor-right"></i></a>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group text-center mt-2" *ngIf="isValid && trainerPage !== null">
+                  <p>Your approved subdomain is:</p>
+                  <a href="http://{{trainerPage.subdomain}}.traindemy.com"
+                    target="_blank">{{trainerPage.subdomain}}.traindemy.com</a>
+                </div>
+              </form>
+            </div>
+  
+            <div class="col-md-6">
+              <form class="auth-card mt-3">
+                <div class="form-group">
+                  <h4>Get a Custom Domain</h4>
+                  <label>Search for Domain availability below</label>
+                  <div class="d-flex">
+                    <div class="flex-fill">
+                      <input type="text" name="custom_domain" (change)="is_custom_domain_available = false" [(ngModel)]="custom_domain" placeholder="e.g yourcustomdomain.com" class="form-control text-muted">
+                    </div>
+      
+                    <!--<div class="flex-fill" *ngIf="isValidated">
+                      <i class="fa fa-check-circle fa-2x text-success" *ngIf="isValid"></i>
+                      <i class="fa fa-times fa-2x text-danger" *ngIf="!isValid"></i>
+                    </div>-->
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="row">
+                    <div class="col-md-6 col-xs-12">
+                      <button class="btn btn-primary rounded-button" [disabled]="is_domain_search_in_progress" type="button"
+                        (click)="checkDomainAvailability()">
+                        <i class="fa fa-spinner" *ngIf="is_domain_search_in_progress"></i> {{ is_domain_search_in_progress ? "...Please Wait" : "Check Availability"}}</button>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-md-12 pt-2 text-center">
+                      <span class="text-danger" *ngIf="!is_domain_search_in_progress && is_domain_search_complete && !is_custom_domain_available"><strong>Domain is not available <i class="fa fa-times-circle"></i></strong></span>
+                      <span class="text-success" style="display: block;"  *ngIf="!is_domain_search_in_progress && is_domain_search_complete && is_custom_domain_available"><strong>Congratulation!, Domain is available <i class="fa fa-check-circle"></i></strong></span>
+                      <button *ngIf="!is_domain_search_in_progress && is_domain_search_complete && is_custom_domain_available" class="btn btn-sm btn-success p-1" (click)="beginRegistration()">Register Now</button>
+                    </div>
+                  </div>
+                </div>
+                <!--<div class="form-group text-center mt-2" *ngIf="isValid">
+                  <p>Your approved subdomain is:</p>
+                  <a href="http://{{trainerPage.domain}}.traindemy.com"
+                    target="_blank">{{trainerPage.domain}}.traindemy.com</a>
+                </div>-->
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-8 col-xs-10">
+  
+  
+  
+  
+  
+  
+  
+          <div class="custom-auth-card mt-3">
+            <table class="table tabl-striped">
+              <thead>
+                <tr class="bg-secondary">
+                  <th>S/N</th>
+                  <th>Domain</th>
+                  <th>Activation Status</th>
+                  <th>Date Created</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+  
+              <tbody>
+                <tr *ngFor="let d of custom_domains; let i=index">
+                  <td>{{i+1}}</td>
+                  <td>{{d.domain}}</td>
+                  <td>{{d.activation_status}}</td>
+                  <td>{{d.date_created | date: "dd.MM.yyyy"}}</td>
+                  <td>{{d.status}}</td>
+                </tr>
+              </tbody>
+              <div class="p-2 text-center" *ngIf="loading">
+                ...loading <i class="fa fa-spinner"></i>
+              </div>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div>
+      <input type="file" name="file" #ff>
+      <button class="btn btn-primary" (click)="uploadFile()">Upload</button>
+    </div>
+  </main>
+  
+  <modal-dialog id="modal2">
+    <div class="text-center">
+      <h4>Need to Change your Subdomain?</h4>
+      <p>In order to change your subdomain, please contact our support via support@traindemy.com</p>
+      <button (click)="l.click()" class="btn btn-success mr-2"> <a #l href="mailto:support@traindemy.com">Ok</a></button>
+      <button class="btn btn-danger" (click)="closeDialog('modal2');">Close</button>
+    </div>
+  </modal-dialog>
+  
+  <modal-dialog id="modal3">
+    <div class="text-center">
+      <h4>Do you want to register</h4>
+      <p>{{custom_domain}}</p>
+      <p><strong>Note:</strong>This service will include $3/month in your billing and can only be cancelled after 12 months</p>
+      <button (click)="registerDomain()" [disabled]="domain_reg_in_progress" class="btn btn-success mr-2">
+        <span *ngIf="domain_reg_in_progress"><i class="fa fa-spinner"></i>...Please wait!</span>
+        <span *ngIf="!domain_reg_in_progress">Proceed</span>
+      </button>
+      <button class="btn btn-danger" (click)="closeDialog('modal3');">Cancel</button>
+    </div>
+  </modal-dialog>
+  

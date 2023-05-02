@@ -1,0 +1,11 @@
+{
+  "auth": {},
+  "storage": {
+    "corporatelandd69c50609": {
+      "service": "S3",
+      "serviceType": "imported",
+      "providerPlugin": "awscloudformation",
+      "dependsOn": []
+    }
+  }
+}

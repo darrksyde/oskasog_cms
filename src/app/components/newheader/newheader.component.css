@@ -1,0 +1,163 @@
+/* n_drop Button */
+.n_dropbtn {
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+}
+
+/* The container <div> - needed to position the n_drop content */
+.n_drop {
+  position: relative;
+  display: inline-block;
+}
+
+/* n_drop Content (Hidden by Default) */
+.n_drop-content {
+  display: none;
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+}
+
+/* Links inside the n_drop */
+.n_drop-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+/* Change color of n_drop links on hover */
+/* .n_drop-content a {background-color: #ddd;} */
+.n_drop-content a:hover {
+  background-color: #ddd;
+}
+
+/* Show the n_drop menu on hover */
+/* .n_drop .n_drop-content {display: block;} */
+.n_drop:hover .n_drop-content {
+  display: block;
+}
+
+/* Change the background color of the n_drop button when the n_drop content is shown */
+.n_drop:hover .n_dropbtn {
+  background-color: #b5b5b5;
+  border-radius: 50%;
+}
+
+.pulse {
+  position: absolute;
+  top: -6px;
+  right: -5px;
+  height: 20px;
+  width: 20px;
+  z-index: 10;
+  border: 5px solid #ef5350;
+  border-radius: 70px;
+  animation: pulse 1s ease-out infinite;
+}
+
+.ngreen{
+  stroke: #52ff2f;
+}
+
+.marker {
+  position: absolute;
+  top: -0px;
+  right: 1px;
+  height: 15px;
+  width: 15px;
+  border-radius: 70px;
+  background: rgb(16, 98, 174);
+  color: #f2f2f2;
+}
+.mbadge {
+  /* margin-left: 2px;
+  margin-bottom: 6px; */
+  position: relative;
+  top: -6px;
+  right: -3px;
+  font-size: x-small;
+}
+
+.star6:before {
+  content: "";
+  border-bottom: 43.4px solid #ccc;
+  border-right: 25px solid transparent;
+  border-left: 25px solid transparent;
+  position: absolute;
+  top: 40px;
+  right: 15%;
+}
+.star6:after {
+  content: "";
+  border-top: 43.3px solid #ccc;
+  border-right: 25px solid transparent;
+  border-left: 25px solid transparent;
+  position: absolute;
+  bottom: 0;
+  right: 15%;
+}
+.star6 {
+  width: auto;
+  height: auto;
+}
+
+.zigzag-outside {
+  position: relative;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  background-color: #FFAB0D;
+  padding: 1em;
+  font: bold medium sans-serif;
+  color: #FFFFFF;
+}
+.zigzag-outside:before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  /* gold up pointing triangle */
+  background-image: url("data:image/svg+xml,%3Csvg%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228px%22%20height%3D%224px%22%3E%3Cpolygon%20points%3D%220%2C4%204%2C0%208%2C4%22%20fill%3D%22%23FFAB0D%22%2F%3E%3C%2Fsvg%3E");
+}
+.zigzag-outside:after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 4px;
+  /* gold down pointing triangle */
+  background-image: url("data:image/svg+xml,%3Csvg%20version%3D%221.1%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%228px%22%20height%3D%224px%22%3E%3Cpolygon%20points%3D%220%2C0%204%2C4%208%2C0%22%20fill%3D%22%23FFAB0D%22%2F%3E%3C%2Fsvg%3E");
+}
+
+@keyframes pulse {
+  0% {
+    -webkit-transform: scale(0);
+    opacity: 0;
+  }
+
+  25% {
+    -webkit-transform: scale(0.1);
+    opacity: 0.1;
+  }
+
+  50% {
+    -webkit-transform: scale(0.5);
+    opacity: 0.3;
+  }
+
+  75% {
+    -webkit-transform: scale(0.8);
+    opacity: 0.5;
+  }
+
+  100% {
+    -webkit-transform: scale(1);
+    opacity: 0;
+  }
+}

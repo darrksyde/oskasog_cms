@@ -1,0 +1,20 @@
+<!-- The sidebar -->
+<div class="sidebar" [ngClass]="{'show': ls.toggleMenu}">
+    <div style="position: relative; min-height: 550px;">
+  
+      <a routerLink="/auth/{{navigation.path}}" routerLinkActive="active" id="{{navigation.id}}" [routerLinkActiveOptions]="{exact:
+        true}" *ngFor="let navigation of ls.links; let key = index"> <i class="{{navigation.icon}}"></i>
+        {{navigation.title}}</a>
+  
+      <div style="position: fixed; bottom: 0; width: 100%">
+        <!-- <a><i class="fa fa-question-circle"></i> Help</a> -->
+        <a (click)="logout()"><i class="fa fa-power-off"></i> Logout</a>
+      </div>
+    </div>
+  
+  </div>
+  
+  <div class="sidebar-main-content">
+    <router-outlet></router-outlet>
+  </div>
+  

@@ -1,0 +1,70 @@
+<div class="overlay" *ngIf="showUploader">
+  <div class="overlay-inner">
+    <div class="container">
+      <!--<button class="btn upload-close-button" (click)="closeUploader()">Close</button>-->
+
+      <div class="row">
+        <div class="col-md-12 text-center">
+          <h3>File Upload: {{uploadTitle}}</h3>
+          <br>
+          <form [formGroup]="form">
+            <input type="file" #file name="fileupload" (change)="onFileChange($event)" class="upload-box">
+            <div class="form-group mb-2"><button (click)="file.click()" class="btn btn-outline-primary">Select File</button>
+              <div class="selected-item small mt-1">{{selectedFile}}</div>
+            </div>
+            <!--There should be button display if the file is valid-->
+            <div style="display: block; text-align: center" class="mt-2 mb-2" *ngIf="isValidFile && !isUploadInProgress">
+              <button class="btn btn-success" [disabled]="!isValidFile || isUploadInProgress" (click)="onSubmit()"><i
+                  class="fa fa-upload"></i> Upload</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+
+
+
+      <div *ngIf="isUploadInProgress" class="ml-3">
+        <div class="progress">
+          <div class="progress-bar" role="progressbar" [style.width.%]="percentageCompletion"
+            aria-valuenow="percentageCompletion" aria-valuemin="0" aria-valuemax="100">
+            {{percentageCompletion}}%
+          </div>
+        </div>
+
+      </div>
+
+      <div class="alert alert-danger ml-2" *ngIf="error && !isUploadInProgress">
+        {{errorMessage}}
+      </div>
+
+      <div class="alert alert-success ml-2" *ngIf="success">
+        {{successMessage}}
+      </div>
+
+      <div style="display: block; text-align:center;" class="mt-2">
+        <button class="btn btn-danger" *ngIf="!isUploadComplete" (click)="cancelUpload()"><i
+            class="fa fa-times"></i> Cancel</button>
+        <button class="btn btn-success" *ngIf="isUploadComplete" (click)="closeUploader()"><i
+            class="fa fa-check"></i>
+          Done</button>
+      </div>
+
+      <div class="row mt-2" *ngIf="showThumbnailSelector">
+        <div class="col-md-12 text-center"><strong>Select Thumbnail for this Course</strong></div>
+        <div class="col-md-12" style="display: none">
+          <div id="video-demo-container">
+            <video name="video-element" id="video-element" controls style="width: 300px; height: auto;">
+                <source id="video-source" type="video/mp4">
+            </video>
+          </div>
+        </div>
+        <div class="col-md-12 text-center">
+            <canvas style="width: 300px; height: 300px;" id="canvas-element" style="border: 2px solid #cccccc"></canvas>
+        </div>
+        <div class="col-md-12 text-center"><a (click)="getPreviousClip()" class="btn btn-info text-white btn-sm mr-2">Previous</a> <a (click)="sendUploadThumbnail()" class="btn btn-success btn-sm mr-2">Save</a> <a (click)="getNextClip()" class="btn btn-info btn-sm">Next</a></div>
+      </div>
+
+    </div>
+  </div>
+</div>

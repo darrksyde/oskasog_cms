@@ -1,0 +1,40 @@
+.title {
+    display: block;
+    height: 1.3em;
+    text-overflow: ellipsis;
+}
+
+.btn-secondary {
+    color: grey;
+}
+
+hr {
+    margin: 0; padding: 0;
+    border: 0.5px thin rgba(221, 221, 221, 0.2)
+}
+
+.btn {
+    border-radius: 0;
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.publish-status {
+    border-radius: 5px;
+    padding: 4px;
+    font-size: 10px;
+    color: #ffffff;
+    position:absolute;
+    margin-left: 10px;
+    margin-top: 10px;
+}
+
+.published {
+    background-color:  rgb(6, 151, 6);
+}
+
+.unpublished {
+    background-color:  rgb(255, 191, 6);
+}
